@@ -108,46 +108,46 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ isOpen, onClose }) => {
                 {/* Total Revenue */}
                 <div className="bg-white rounded-2xl shadow-lg p-6 border-l-4 border-maroon-900">
                   <div className="flex items-center justify-between">
-                    <div>
+                    <div className="flex-1">
                       <p className="text-gray-600 text-sm font-semibold uppercase tracking-wide">Toplam Gelir</p>
-                      <p className="font-serif text-3xl font-bold text-maroon-900 mt-2">
+                      <p className="font-sans text-4xl font-black text-maroon-900 mt-3 leading-tight break-words">
                         {formatCurrency(metrics.totalRevenue)}
                       </p>
                     </div>
-                    <TrendingUp className="text-maroon-900/20" size={48} />
+                    <TrendingUp className="text-maroon-900/20 flex-shrink-0 ml-2" size={48} />
                   </div>
                 </div>
 
                 {/* Total Orders */}
                 <div className="bg-white rounded-2xl shadow-lg p-6 border-l-4 border-amber-600">
                   <div className="flex items-center justify-between">
-                    <div>
+                    <div className="flex-1">
                       <p className="text-gray-600 text-sm font-semibold uppercase tracking-wide">Toplam Sipariş</p>
-                      <p className="font-serif text-3xl font-bold text-amber-600 mt-2">{metrics.totalOrders}</p>
+                      <p className="font-sans text-5xl font-black text-amber-700 mt-3 leading-tight">{metrics.totalOrders}</p>
                     </div>
-                    <ShoppingCart className="text-amber-600/20" size={48} />
+                    <ShoppingCart className="text-amber-600/20 flex-shrink-0 ml-2" size={48} />
                   </div>
                 </div>
 
                 {/* Total Visitors */}
                 <div className="bg-white rounded-2xl shadow-lg p-6 border-l-4 border-blue-600">
                   <div className="flex items-center justify-between">
-                    <div>
+                    <div className="flex-1">
                       <p className="text-gray-600 text-sm font-semibold uppercase tracking-wide">Ziyaretçiler</p>
-                      <p className="font-serif text-3xl font-bold text-blue-600 mt-2">{metrics.totalVisitors}</p>
+                      <p className="font-sans text-5xl font-black text-blue-700 mt-3 leading-tight">{metrics.totalVisitors}</p>
                     </div>
-                    <Users className="text-blue-600/20" size={48} />
+                    <Users className="text-blue-600/20 flex-shrink-0 ml-2" size={48} />
                   </div>
                 </div>
 
                 {/* Conversion Rate */}
                 <div className="bg-white rounded-2xl shadow-lg p-6 border-l-4 border-green-600">
                   <div className="flex items-center justify-between">
-                    <div>
+                    <div className="flex-1">
                       <p className="text-gray-600 text-sm font-semibold uppercase tracking-wide">Dönüşüm Oranı</p>
-                      <p className="font-serif text-3xl font-bold text-green-600 mt-2">{metrics.conversionRate}%</p>
+                      <p className="font-sans text-5xl font-black text-green-700 mt-3 leading-tight">{metrics.conversionRate}%</p>
                     </div>
-                    <TrendingUp className="text-green-600/20" size={48} />
+                    <TrendingUp className="text-green-600/20 flex-shrink-0 ml-2" size={48} />
                   </div>
                 </div>
               </div>
@@ -161,23 +161,25 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ isOpen, onClose }) => {
                     <LineChart data={metrics.dailyRevenue}>
                       <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
                       <XAxis dataKey="date" stroke="#9CA3AF" fontSize={12} />
-                      <YAxis stroke="#9CA3AF" fontSize={12} />
+                      <YAxis stroke="#9CA3AF" fontSize={13} fontWeight="bold" />
                       <Tooltip
                         contentStyle={{
                           backgroundColor: '#1F2937',
                           border: '2px solid #8B0000',
                           borderRadius: '8px',
                           color: '#F5F5DC',
+                          fontSize: '13px',
+                          fontWeight: 'bold',
                         }}
                         formatter={(value) => formatCurrency(value as number)}
                       />
-                      <Legend />
+                      <Legend wrapperStyle={{ fontSize: '13px', fontWeight: 'bold' }} />
                       <Line
                         type="monotone"
                         dataKey="revenue"
                         stroke="#8B0000"
-                        strokeWidth={2}
-                        dot={{ fill: '#8B0000', r: 4 }}
+                        strokeWidth={3}
+                        dot={{ fill: '#8B0000', r: 5 }}
                         name="Gelir (₺)"
                       />
                     </LineChart>
@@ -193,7 +195,7 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ isOpen, onClose }) => {
                         data={metrics.revenueByCategory}
                         cx="50%"
                         cy="50%"
-                        labelLine={false}
+                        labelLine={true}
                         label={({ category, revenue }) => `${category}: ${formatCurrency(revenue)}`}
                         outerRadius={80}
                         fill="#8B0000"
@@ -203,7 +205,13 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ isOpen, onClose }) => {
                           <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                         ))}
                       </Pie>
-                      <Tooltip formatter={(value) => formatCurrency(value as number)} />
+                      <Tooltip 
+                        formatter={(value) => formatCurrency(value as number)}
+                        contentStyle={{
+                          fontSize: '13px',
+                          fontWeight: 'bold',
+                        }}
+                      />
                     </PieChart>
                   </ResponsiveContainer>
                 </div>
@@ -216,16 +224,18 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ isOpen, onClose }) => {
                   <BarChart data={metrics.dailyRevenue}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
                     <XAxis dataKey="date" stroke="#9CA3AF" fontSize={12} />
-                    <YAxis stroke="#9CA3AF" fontSize={12} />
+                    <YAxis stroke="#9CA3AF" fontSize={13} fontWeight="bold" />
                     <Tooltip
                       contentStyle={{
                         backgroundColor: '#1F2937',
                         border: '2px solid #8B0000',
                         borderRadius: '8px',
                         color: '#F5F5DC',
+                        fontSize: '13px',
+                        fontWeight: 'bold',
                       }}
                     />
-                    <Legend />
+                    <Legend wrapperStyle={{ fontSize: '13px', fontWeight: 'bold' }} />
                     <Bar dataKey="orders" fill="#D4A574" name="Siparişler" radius={[8, 8, 0, 0]} />
                   </BarChart>
                 </ResponsiveContainer>
@@ -242,9 +252,9 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ isOpen, onClose }) => {
                     <th className="text-left py-4 px-4 font-semibold text-maroon-900">Ürün Adı</th>
                     <th className="text-left py-4 px-4 font-semibold text-maroon-900">Marka</th>
                     <th className="text-left py-4 px-4 font-semibold text-maroon-900">Kategori</th>
-                    <th className="text-right py-4 px-4 font-semibold text-maroon-900">Birim Fiyat</th>
-                    <th className="text-right py-4 px-4 font-semibold text-maroon-900">Satış Adedi</th>
-                    <th className="text-right py-4 px-4 font-semibold text-maroon-900">Toplam Gelir</th>
+                    <th className="text-right py-4 px-4 font-semibold text-maroon-900 text-base">Birim Fiyat</th>
+                    <th className="text-right py-4 px-4 font-semibold text-maroon-900 text-base">Satış Adedi</th>
+                    <th className="text-right py-4 px-4 font-semibold text-maroon-900 text-base">Toplam Gelir</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -261,9 +271,9 @@ const AdminDashboard: React.FC<AdminDashboardProps> = ({ isOpen, onClose }) => {
                           {product.category}
                         </span>
                       </td>
-                      <td className="py-4 px-4 text-right font-mono">{formatCurrency(product.price)}</td>
-                      <td className="py-4 px-4 text-right font-semibold text-blue-600">{product.unitsSold}</td>
-                      <td className="py-4 px-4 text-right font-bold text-maroon-900">{formatCurrency(product.revenue)}</td>
+                      <td className="py-4 px-4 text-right font-mono font-bold text-gray-900 text-base">{formatCurrency(product.price)}</td>
+                      <td className="py-4 px-4 text-right font-sans font-black text-blue-600 text-base">{product.unitsSold}</td>
+                      <td className="py-4 px-4 text-right font-sans font-black text-maroon-900 text-base">{formatCurrency(product.revenue)}</td>
                     </tr>
                   ))}
                 </tbody>

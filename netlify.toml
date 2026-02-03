@@ -1,0 +1,15 @@
+# Netlify configuration for Vite (React) app
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+  # Optional: ensure Netlify uses a Node version compatible with Vite
+  [build.environment]
+    NODE_VERSION = "18"
+
+# Single-page-app routing fallback: serve index.html for all routes (status 200)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+  force = true

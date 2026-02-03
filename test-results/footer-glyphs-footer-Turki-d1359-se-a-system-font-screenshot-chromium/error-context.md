@@ -1,0 +1,363 @@
+# Page snapshot
+
+```yaml
+- generic [ref=e3]:
+  - generic [ref=e5]:
+    - generic [ref=e6]:
+      - img [ref=e8]
+      - generic [ref=e10]:
+        - heading "Çerez Tercihleri" [level=4] [ref=e11]
+        - paragraph [ref=e12]: Size daha iyi bir alışveriş deneyimi sunmak, arama geçmişinizi hatırlamak ve kişiselleştirilmiş içerik göstermek için çerezleri kullanıyoruz.
+    - generic [ref=e13]:
+      - button "Sadece Gerekli" [ref=e14] [cursor=pointer]
+      - button "Tümünü Kabul Et" [ref=e15] [cursor=pointer]
+  - paragraph [ref=e17]: 1000₺ ve üzeri siparişlerde ücretsiz kargo ve iade(This is a mock site, made by Beyzanur ACISU)
+  - banner [ref=e18]:
+    - generic [ref=e19]:
+      - generic [ref=e20]:
+        - link "CROWN Logo" [ref=e22] [cursor=pointer]:
+          - /url: "#/"
+          - img "CROWN Logo" [ref=e23]:
+            - generic [ref=e26]: CROWN
+        - generic [ref=e29]:
+          - textbox "Ürün, marka veya kategori ara" [ref=e30]
+          - button [ref=e31] [cursor=pointer]:
+            - img [ref=e32]
+        - generic [ref=e35]:
+          - link [ref=e36] [cursor=pointer]:
+            - /url: "#/profile"
+            - img [ref=e37]
+          - link [ref=e40] [cursor=pointer]:
+            - /url: "#/wishlist"
+            - img [ref=e41]
+          - button [ref=e43] [cursor=pointer]:
+            - img [ref=e44]
+      - navigation [ref=e47]:
+        - link "KADIN" [ref=e49] [cursor=pointer]:
+          - /url: "#/category/women"
+        - link "ERKEK" [ref=e51] [cursor=pointer]:
+          - /url: "#/category/men"
+        - link "ÇOCUK" [ref=e53] [cursor=pointer]:
+          - /url: "#/category/kids"
+        - link "ÇANTA" [ref=e55] [cursor=pointer]:
+          - /url: "#/category/bags"
+        - link "AYAKKABI" [ref=e57] [cursor=pointer]:
+          - /url: "#/category/shoes"
+        - link "MÜCEVHER" [ref=e59] [cursor=pointer]:
+          - /url: "#/category/jewelry"
+        - link "KOZMETİK" [ref=e61] [cursor=pointer]:
+          - /url: "#/category/beauty"
+  - main [ref=e62]:
+    - generic [ref=e63]:
+      - generic [ref=e64]:
+        - generic [ref=e65]:
+          - img "SS/26 Koleksiyonu" [ref=e67]
+          - generic [ref=e70]:
+            - generic [ref=e71]: Modern çağ için lüks yeniden tanımlanıyor.
+            - heading "SS/26 Koleksiyonu" [level=2] [ref=e72]
+            - link "Keşfet" [ref=e73] [cursor=pointer]:
+              - /url: "#/category/men"
+              - generic [ref=e74]: Keşfet
+              - img [ref=e75]
+        - generic [ref=e78]:
+          - generic [ref=e79]:
+            - img "Yeni Gelenler" [ref=e80]
+            - generic [ref=e83]:
+              - heading "Yeni Gelenler" [level=3] [ref=e84]
+              - paragraph [ref=e85]: Sezonun en taze görünümleri
+              - link "İncele" [ref=e86] [cursor=pointer]:
+                - /url: "#/products"
+          - generic [ref=e87]:
+            - img "Aksesuarlar" [ref=e88]
+            - generic [ref=e91]:
+              - heading "Aksesuarlar" [level=3] [ref=e92]
+              - paragraph [ref=e93]: Mükemmel tamamlayıcı dokunuşlar
+              - link "İncele" [ref=e94] [cursor=pointer]:
+                - /url: "#/category/bags"
+          - generic [ref=e95]:
+            - img "Erkek Modası" [ref=e96]
+            - generic [ref=e99]:
+              - heading "Erkek Modası" [level=3] [ref=e100]
+              - paragraph [ref=e101]: Sofistike stil
+              - link "İncele" [ref=e102] [cursor=pointer]:
+                - /url: "#/category/men"
+          - button "Previous slide" [ref=e103] [cursor=pointer]:
+            - img [ref=e104]
+          - button "Next slide" [ref=e106] [cursor=pointer]:
+            - img [ref=e107]
+          - generic [ref=e109]:
+            - button "Go to slide 1" [ref=e110] [cursor=pointer]
+            - button "Go to slide 2" [ref=e111] [cursor=pointer]
+            - button "Go to slide 3" [ref=e112] [cursor=pointer]
+      - generic [ref=e114]:
+        - generic [ref=e115]:
+          - heading "Sizin İçin Seçtiklerimiz" [level=3] [ref=e116]
+          - paragraph [ref=e117]: Curated Collection
+        - generic [ref=e119]:
+          - generic [ref=e121]:
+            - generic [ref=e122]:
+              - link "View details for İpek Gece Elbisesi" [ref=e123] [cursor=pointer]:
+                - /url: "#/product/w-1"
+                - img "İpek Gece Elbisesi" [ref=e124]
+              - button "Quick view product" [ref=e125] [cursor=pointer]:
+                - img [ref=e126]
+              - button "Add to wishlist" [ref=e129] [cursor=pointer]:
+                - img [ref=e130]
+            - generic [ref=e132]:
+              - link "Women İpek Gece Elbisesi" [ref=e133] [cursor=pointer]:
+                - /url: "#/product/w-1"
+                - paragraph [ref=e134]: Women
+                - heading "İpek Gece Elbisesi" [level=4] [ref=e135]
+              - link "45.000 TL" [ref=e136] [cursor=pointer]:
+                - /url: "#/product/w-1"
+                - generic [ref=e137]: 45.000 TL
+          - generic [ref=e139]:
+            - generic [ref=e140]:
+              - link "View details for Klasik Trençkot" [ref=e141] [cursor=pointer]:
+                - /url: "#/product/w-2"
+                - img "Klasik Trençkot" [ref=e142]
+              - button "Quick view product" [ref=e143] [cursor=pointer]:
+                - img [ref=e144]
+              - button "Add to wishlist" [ref=e147] [cursor=pointer]:
+                - img [ref=e148]
+            - generic [ref=e150]:
+              - link "Women Klasik Trençkot" [ref=e151] [cursor=pointer]:
+                - /url: "#/product/w-2"
+                - paragraph [ref=e152]: Women
+                - heading "Klasik Trençkot" [level=4] [ref=e153]
+              - link "32.000 TL" [ref=e154] [cursor=pointer]:
+                - /url: "#/product/w-2"
+                - generic [ref=e155]: 32.000 TL
+          - generic [ref=e157]:
+            - generic [ref=e158]:
+              - link "View details for Kaşmir Balıkçı Yaka" [ref=e159] [cursor=pointer]:
+                - /url: "#/product/w-3"
+                - img "Kaşmir Balıkçı Yaka" [ref=e160]
+              - button "Quick view product" [ref=e161] [cursor=pointer]:
+                - img [ref=e162]
+              - button "Add to wishlist" [ref=e165] [cursor=pointer]:
+                - img [ref=e166]
+            - generic [ref=e168]:
+              - link "Women Kaşmir Balıkçı Yaka" [ref=e169] [cursor=pointer]:
+                - /url: "#/product/w-3"
+                - paragraph [ref=e170]: Women
+                - heading "Kaşmir Balıkçı Yaka" [level=4] [ref=e171]
+              - link "12.500 TL" [ref=e172] [cursor=pointer]:
+                - /url: "#/product/w-3"
+                - generic [ref=e173]: 12.500 TL
+          - generic [ref=e175]:
+            - generic [ref=e176]:
+              - link "View details for Çiçekli Yazlık Elbise" [ref=e177] [cursor=pointer]:
+                - /url: "#/product/w-4"
+                - img "Çiçekli Yazlık Elbise" [ref=e178]
+              - button "Quick view product" [ref=e179] [cursor=pointer]:
+                - img [ref=e180]
+              - button "Add to wishlist" [ref=e183] [cursor=pointer]:
+                - img [ref=e184]
+            - generic [ref=e186]:
+              - link "Women Çiçekli Yazlık Elbise" [ref=e187] [cursor=pointer]:
+                - /url: "#/product/w-4"
+                - paragraph [ref=e188]: Women
+                - heading "Çiçekli Yazlık Elbise" [level=4] [ref=e189]
+              - link "8.900 TL" [ref=e190] [cursor=pointer]:
+                - /url: "#/product/w-4"
+                - generic [ref=e191]: 8.900 TL
+      - generic [ref=e193]:
+        - generic [ref=e194]:
+          - heading "En Çok Sevilenler" [level=3] [ref=e195]
+          - paragraph [ref=e196]: Handpicked Collection
+          - link "Tümünü Gör →" [ref=e197] [cursor=pointer]:
+            - /url: "#/products"
+            - generic [ref=e198]: Tümünü Gör
+            - generic [ref=e199]: →
+        - generic [ref=e201]:
+          - link "YSL Kürk Detaylı Çanta Bags YSL Kürk Detaylı Çanta Premium Quality 92.000 TL 4.9 ★ Sepete Ekle" [ref=e202] [cursor=pointer]:
+            - /url: "#/product/pop-1"
+            - generic [ref=e203]:
+              - generic [ref=e204]:
+                - img "YSL Kürk Detaylı Çanta" [ref=e205]
+                - button "Hızlı Bakış" [ref=e207]:
+                  - img [ref=e208]
+                - button [ref=e211]:
+                  - img [ref=e212]
+              - generic [ref=e214]:
+                - generic [ref=e215]:
+                  - paragraph [ref=e216]: Bags
+                  - heading "YSL Kürk Detaylı Çanta" [level=4] [ref=e217]
+                  - paragraph [ref=e218]: Premium Quality
+                - generic [ref=e219]:
+                  - generic [ref=e220]:
+                    - generic [ref=e221]: 92.000 TL
+                    - generic [ref=e222]:
+                      - generic [ref=e223]: "4.9"
+                      - generic [ref=e224]: ★
+                  - button "Sepete Ekle" [ref=e225]
+          - link "Chanel İnci Kolye & Broş Accessories Chanel İnci Kolye & Broş Premium Quality 45.000 TL 5 ★ Sepete Ekle" [ref=e226] [cursor=pointer]:
+            - /url: "#/product/pop-2"
+            - generic [ref=e227]:
+              - generic [ref=e228]:
+                - img "Chanel İnci Kolye & Broş" [ref=e229]
+                - button "Hızlı Bakış" [ref=e231]:
+                  - img [ref=e232]
+                - button [ref=e235]:
+                  - img [ref=e236]
+              - generic [ref=e238]:
+                - generic [ref=e239]:
+                  - paragraph [ref=e240]: Accessories
+                  - heading "Chanel İnci Kolye & Broş" [level=4] [ref=e241]
+                  - paragraph [ref=e242]: Premium Quality
+                - generic [ref=e243]:
+                  - generic [ref=e244]:
+                    - generic [ref=e245]: 45.000 TL
+                    - generic [ref=e246]:
+                      - generic [ref=e247]: "5"
+                      - generic [ref=e248]: ★
+                  - button "Sepete Ekle" [ref=e249]
+          - link "Gümüş Kılıç Topuk Bot Shoes Gümüş Kılıç Topuk Bot Premium Quality 58.000 TL 4.8 ★ Sepete Ekle" [ref=e250] [cursor=pointer]:
+            - /url: "#/product/pop-3"
+            - generic [ref=e251]:
+              - generic [ref=e252]:
+                - img "Gümüş Kılıç Topuk Bot" [ref=e253]
+                - button "Hızlı Bakış" [ref=e255]:
+                  - img [ref=e256]
+                - button [ref=e259]:
+                  - img [ref=e260]
+              - generic [ref=e262]:
+                - generic [ref=e263]:
+                  - paragraph [ref=e264]: Shoes
+                  - heading "Gümüş Kılıç Topuk Bot" [level=4] [ref=e265]
+                  - paragraph [ref=e266]: Premium Quality
+                - generic [ref=e267]:
+                  - generic [ref=e268]:
+                    - generic [ref=e269]: 58.000 TL
+                    - generic [ref=e270]:
+                      - generic [ref=e271]: "4.8"
+                      - generic [ref=e272]: ★
+                  - button "Sepete Ekle" [ref=e273]
+      - generic [ref=e275]:
+        - generic [ref=e276]:
+          - heading "Koleksiyonları Keşfet" [level=3] [ref=e277]
+          - paragraph [ref=e278]: Discover Our Collections
+        - generic [ref=e279]:
+          - link "KADIN KADIN" [ref=e280] [cursor=pointer]:
+            - /url: "#/category/women"
+            - img "KADIN" [ref=e281]
+            - generic [ref=e284]: KADIN
+          - link "ERKEK ERKEK" [ref=e285] [cursor=pointer]:
+            - /url: "#/category/men"
+            - img "ERKEK" [ref=e286]
+            - generic [ref=e289]: ERKEK
+          - link "ÇANTA ÇANTA" [ref=e290] [cursor=pointer]:
+            - /url: "#/category/bags"
+            - img "ÇANTA" [ref=e291]
+            - generic [ref=e294]: ÇANTA
+      - generic [ref=e296]:
+        - generic [ref=e297]:
+          - heading "ÖNE ÇIKAN MARKALAR" [level=3] [ref=e298]
+          - paragraph [ref=e299]: Featured Luxury Brands
+        - generic [ref=e301]:
+          - link "YSL Koleksiyonu Gör YSL" [ref=e302] [cursor=pointer]:
+            - /url: "#/brand/brand-1"
+            - generic [ref=e303]:
+              - generic [ref=e304]:
+                - img "YSL" [ref=e305]
+                - generic [ref=e307]: Koleksiyonu Gör
+              - heading "YSL" [level=4] [ref=e308]
+          - link "CHANEL Koleksiyonu Gör CHANEL" [ref=e309] [cursor=pointer]:
+            - /url: "#/brand/brand-2"
+            - generic [ref=e310]:
+              - generic [ref=e311]:
+                - img "CHANEL" [ref=e312]
+                - generic [ref=e314]: Koleksiyonu Gör
+              - heading "CHANEL" [level=4] [ref=e315]
+          - link "HERMÈS Koleksiyonu Gör HERMÈS" [ref=e316] [cursor=pointer]:
+            - /url: "#/brand/brand-3"
+            - generic [ref=e317]:
+              - generic [ref=e318]:
+                - img "HERMÈS" [ref=e319]
+                - generic [ref=e321]: Koleksiyonu Gör
+              - heading "HERMÈS" [level=4] [ref=e322]
+          - link "THE ROW Koleksiyonu Gör THE ROW" [ref=e323] [cursor=pointer]:
+            - /url: "#/brand/brand-4"
+            - generic [ref=e324]:
+              - generic [ref=e325]:
+                - img "THE ROW" [ref=e326]
+                - generic [ref=e328]: Koleksiyonu Gör
+              - heading "THE ROW" [level=4] [ref=e329]
+  - contentinfo [ref=e330]:
+    - generic [ref=e331]:
+      - generic [ref=e332]:
+        - generic [ref=e333]:
+          - img "CROWN Logo" [ref=e335]:
+            - generic [ref=e338]: CROWN
+          - paragraph [ref=e339]: Lüks stilin ve güncel tasarımların adresi. En özel koleksiyonları sizin için bir araya getiriyoruz.
+          - generic [ref=e340]:
+            - heading "Bizi Takip Edin" [level=5] [ref=e341]
+            - generic [ref=e342]:
+              - link "Instagram" [ref=e343] [cursor=pointer]:
+                - /url: https://instagram.com
+                - img [ref=e344]
+              - link "Twitter/X" [ref=e347] [cursor=pointer]:
+                - /url: https://twitter.com
+                - img [ref=e348]
+              - link "Pinterest" [ref=e350] [cursor=pointer]:
+                - /url: https://pinterest.com
+                - img [ref=e351]
+        - generic [ref=e353]:
+          - heading "Kurumsal" [level=4] [ref=e354]
+          - list [ref=e355]:
+            - listitem [ref=e356]:
+              - link "Hakkımızda" [ref=e357] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e358]:
+              - link "Kariyer" [ref=e359] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e360]:
+              - link "İletişim" [ref=e361] [cursor=pointer]:
+                - /url: "#"
+        - generic [ref=e362]:
+          - heading "Yardım" [level=4] [ref=e363]
+          - list [ref=e364]:
+            - listitem [ref=e365]:
+              - link "Sıkça Sorulan Sorular" [ref=e366] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e367]:
+              - link "Kargo ve Teslimat" [ref=e368] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e369]:
+              - link "İade Koşulları" [ref=e370] [cursor=pointer]:
+                - /url: "#"
+        - generic [ref=e371]:
+          - heading "Yasal" [level=4] [ref=e372]
+          - list [ref=e373]:
+            - listitem [ref=e374]:
+              - link "Gizlilik Politikası" [ref=e375] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e376]:
+              - link "Mesafeli Satış Sözleşmesi" [ref=e377] [cursor=pointer]:
+                - /url: "#"
+            - listitem [ref=e378]:
+              - link "Kullanım Şartları" [ref=e379] [cursor=pointer]:
+                - /url: "#"
+        - generic [ref=e380]:
+          - heading "E-Bülten" [level=4] [ref=e381]
+          - paragraph [ref=e382]: En son haberlerden haberdar olmak için abone olun.
+          - generic [ref=e383]:
+            - textbox "E-posta adresiniz" [ref=e384]
+            - button "Abone Ol" [ref=e385] [cursor=pointer]
+          - paragraph [ref=e386]: Gizlilik politikamızı kabul ederek abone olursunuz.
+      - generic [ref=e388]:
+        - generic [ref=e389]: © 2026 CROWN Lüks Moda Mağazası. Tüm hakları saklıdır.
+        - generic [ref=e390]:
+          - link "Gizlilik" [ref=e391] [cursor=pointer]:
+            - /url: "#"
+          - text: •
+          - link "Şartlar" [ref=e392] [cursor=pointer]:
+            - /url: "#"
+          - text: •
+          - link "Çerezler" [ref=e393] [cursor=pointer]:
+            - /url: "#"
+        - generic [ref=e394]:
+          - generic [ref=e395]: "Güvenli Ödeme:"
+          - generic [ref=e396]: 💳 Visa • Mastercard • AmEx
+```

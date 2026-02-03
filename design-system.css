@@ -1,0 +1,718 @@
+/**
+ * ═══════════════════════════════════════════════════════════════════════════
+ * CROWN E-COMMERCE DESIGN SYSTEM
+ * "Classy Retro-Futurism meets High-Fashion Surrealism"
+ * ═══════════════════════════════════════════════════════════════════════════
+ * 
+ * AESTHETIC VISION:
+ * A pristine mid-century modern interior from the year 3000.
+ * Think 2001: A Space Odyssey interiors mixed with high-fashion editorial layouts.
+ * 
+ * KEY PRINCIPLES:
+ * ✓ Clean lines and high-gloss finishes
+ * ✓ Chrome accents and velvet textures
+ * ✓ No grunge, rust, distress, or wasteland aesthetics (no Fallout vibes!)
+ * ✓ Editorial/asymmetrical layouts with floating elements
+ * ✓ Hydraulic hover effects (smooth, slow, magnetic transitions)
+ * 
+ * ═══════════════════════════════════════════════════════════════════════════
+ */
+
+/* ─────────────────────────────────────────────────────────────────────────
+   1. COLOR PALETTE & MATERIAL PROPERTIES
+   ───────────────────────────────────────────────────────────────────────── */
+
+:root {
+  /* PRIMARY: VELVET MAROON */
+  /* Treat as a luxurious velvet texture - soft, rich, warm */
+  --color-maroon-900: #5D101D;
+  --color-maroon-800: #5d2e26;
+  --color-maroon-700: #74382e;
+  --color-maroon-600: #8e4539;
+  
+  /* SECONDARY: WARM BEIGE/CREAM */
+  /* The pristine canvas - feels like high-quality matte paper or warm plaster */
+  --color-beige-50: #FDFBF7;
+  --color-beige-100: #F9F6F1;
+  --color-beige-200: #F0E9DF;
+  --color-beige-600: #a8905a;
+  
+  /* ACCENT: LIQUID CHROME */
+  /* Cool metallic gradients for futuristic high-gloss touches */
+  --color-chrome-light: #F5F7FA;
+  --color-chrome-50: #E8EAEF;
+  --color-chrome-100: #D4D8E0;
+  --color-chrome-300: #9BA3BC;
+  --color-chrome-400: #8898B4;
+  
+  /* TYPOGRAPHY */
+  --font-serif: 'Playfair Display', serif;
+  --font-sans: 'Lato', sans-serif;
+  /* FOOTER: Montserrat for solid Turkish/Latin-Extended support */
+  --font-footer: 'Inter', 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  /* System stack for guaranteed OS glyph coverage (used for Turkish glyphs in footer) */
+  --font-system-stack: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+  /* Warm Beige for high-contrast footer text */
+  --color-beige-warm: #F5F5DC;
+  
+  /* SPACING SCALE */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: 4rem;
+  
+  /* TRANSITION/ANIMATION */
+  /* Hydraulic easing: smooth, slow, with slight overshoot for magnetic feel */
+  --ease-hydraulic: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 300ms;
+  --duration-normal: 500ms;
+  --duration-slow: 700ms;
+  --duration-very-slow: 1800ms;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   2. TYPOGRAPHY SYSTEM
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* SERIF HEADINGS - Premium, elegant, vintage magazine feel */
+.font-serif {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.font-serif-bold {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+/* SANS BODY - Clean, geometric, futuristic readability */
+.font-sans {
+  font-family: var(--font-sans);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.font-sans-light {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  letter-spacing: 0.05em;
+}
+
+/* UPPERCASE LABELS - High contrast, technical feel */
+.label-uppercase {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--color-beige-600);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   3. SHAPE LANGUAGE
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* PILL SHAPES - Buttons, icon containers, decorative elements */
+.pill-shape {
+  border-radius: 9999px;
+}
+
+/* ROUNDED CONTAINERS - Cards, floating elements */
+.rounded-gallery {
+  border-radius: 1.5rem; /* rounded-3xl */
+}
+
+/* FULLY ROUNDED TOP - Image containers, card tops */
+.rounded-gallery-top {
+  border-top-left-radius: 1.5rem;
+  border-top-right-radius: 1.5rem;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   4. SHADOW & DEPTH SYSTEM
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* FLOATING GALLERY SHADOW - Primary card effect */
+.shadow-floating {
+  box-shadow: 
+    0 20px 60px rgba(93, 16, 29, 0.15), 
+    0 0 0 1px rgba(212, 216, 224, 0.3);
+  transition: all var(--duration-normal) var(--ease-hydraulic);
+}
+
+.shadow-floating:hover {
+  box-shadow: 
+    0 40px 80px rgba(93, 16, 29, 0.2), 
+    0 0 0 1px rgba(212, 216, 224, 0.5);
+}
+
+/* CHROME INSET SHADOW - High-gloss, polished metallic feel */
+.shadow-chrome-inset {
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+}
+
+/* CHROME EDGE ACCENT - Glowing chrome border effect */
+.shadow-chrome-edge {
+  box-shadow: 
+    0 0 0 2px rgba(212, 216, 224, 0.6),
+    0 8px 24px rgba(93, 16, 29, 0.1);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   5. GRADIENTS
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* VELVET MAROON GRADIENT - Primary action areas */
+.gradient-velvet-maroon {
+  background: linear-gradient(135deg, #5D101D 0%, #74382e 100%);
+}
+
+/* LIQUID CHROME GRADIENT - Metallic accents */
+.gradient-liquid-chrome {
+  background: linear-gradient(90deg, #E8EAEF 0%, #F5F7FA 50%, #D4D8E0 100%);
+}
+
+/* CHROME EDGE GRADIENT - Border and piping effects */
+.gradient-chrome-edge {
+  background: linear-gradient(90deg, #E8EAEF 0%, #F5F7FA 50%, #D4D8E0 100%);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   6. TEXTURES & MATERIAL EFFECTS
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* MATTE PAPER TEXTURE - Beige background feel */
+.texture-matte-paper {
+  background-color: #FDFBF7;
+  position: relative;
+}
+
+.texture-matte-paper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.02) 2px,
+      rgba(0, 0, 0, 0.02) 4px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.02) 2px,
+      rgba(0, 0, 0, 0.02) 4px
+    );
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* CHROME SHINE EFFECT - Animated metallic shimmer */
+.effect-chrome-shine {
+  background: linear-gradient(90deg, 
+    transparent 0%, 
+    rgba(255, 255, 255, 0.3) 50%, 
+    transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+/* HIGH-GLOSS BUTTON SURFACE */
+.effect-gloss-surface {
+  position: relative;
+  overflow: hidden;
+}
+
+.effect-gloss-surface::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 50%;
+  background: linear-gradient(180deg, rgba(255,255,255,0.3) 0%, transparent 100%);
+  pointer-events: none;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   7. MICRO-INTERACTIONS
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* HYDRAULIC HOVER - Smooth, magnetic, slow overshoot */
+.interaction-hydraulic {
+  transition: all var(--duration-normal) var(--ease-hydraulic);
+}
+
+.interaction-hydraulic:hover {
+  transform: translateY(-8px);
+}
+
+/* MAGNETIC SCALE - Gentle growth on hover */
+.interaction-magnetic {
+  transition: transform var(--duration-normal) var (--ease-hydraulic);
+}
+
+.interaction-magnetic:hover {
+  transform: scale(1.05);
+}
+
+/* IMAGE ZOOM - Subtle reveal effect */
+.interaction-image-zoom {
+  transition: transform var(--duration-slow) ease-out;
+}
+
+.interaction-image-zoom:hover {
+  transform: scale(1.1);
+}
+
+/* TEXT TRACKING EXPAND - Elegant letter-spacing growth */
+.interaction-tracking-expand {
+  transition: letter-spacing var(--duration-normal) var(--ease-hydraulic);
+}
+
+.interaction-tracking-expand:hover {
+  letter-spacing: 0.15em;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   8. BUTTONS & CTAS
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* PRIMARY BUTTON - Velvet maroon pill shape */
+.btn-primary {
+  padding: 1rem 2.5rem;
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: linear-gradient(135deg, #5D101D 0%, #74382e 100%);
+  color: #FDFBF7;
+  border: none;
+  cursor: pointer;
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 8px 24px rgba(93, 16, 29, 0.2);
+  transition: all var(--duration-normal) var(--ease-hydraulic);
+}
+
+.btn-primary:hover {
+  transform: translateY(-8px);
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 12px 36px rgba(93, 16, 29, 0.3);
+}
+
+.btn-primary:active {
+  transform: translateY(-4px);
+}
+
+/* SECONDARY BUTTON - Beige with maroon border */
+.btn-secondary {
+  padding: 0.75rem 2rem;
+  border-radius: 9999px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  background: #FDFBF7;
+  color: #5D101D;
+  border: 2px solid #5D101D;
+  cursor: pointer;
+  transition: all var(--duration-normal) var(--ease-hydraulic);
+}
+
+.btn-secondary:hover {
+  background: linear-gradient(135deg, #5D101D 0%, #74382e 100%);
+  color: #FDFBF7;
+  transform: translateY(-6px);
+}
+
+/* ICON BUTTON - Pill-shaped action buttons */
+.btn-icon {
+  width: 3rem;
+  height: 3rem;
+  border-radius: 9999px;
+  background: #FDFBF7;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--duration-normal) var(--ease-hydraulic);
+}
+
+.btn-icon:hover {
+  transform: scale(1.1);
+  box-shadow: 0 8px 24px rgba(93, 16, 29, 0.15);
+}
+
+.btn-icon:active {
+  transform: scale(0.95);
+}
+
+/* SIZE SELECTOR - ensure selected state is Deep Maroon with white text to avoid white-on-white visibility bugs */
+.size-button {
+  background-color: transparent;
+  border: 1px solid #d1d5db; /* Tailwind gray-300 equivalent */
+  color: inherit;
+  transition: all 200ms ease;
+}
+.size-button:hover {
+  background-color: rgba(245, 245, 220, 0.5); /* gentle beige hover similar to hover:bg-beige-50 */
+}
+/* Force the selected/active state to use the Deep Maroon palette and white text */
+.size-button--selected,
+.size-button[aria-pressed="true"] {
+  background-color: #800000 !important; /* Deep Maroon */
+  color: #FFFFFF !important; /* White */
+  border-color: #800000 !important;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+.size-button--selected:hover,
+.size-button[aria-pressed="true"]:hover {
+  background-color: #6f0000 !important; /* slight darker hover */
+}
+.size-button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(128, 0, 0, 0.12);
+}
+
+/* CHECKOUT PRIMARY BUTTON - small helper to ensure address/payment submit buttons always use Deep Maroon background with white text and no border */
+.btn-primary-deep-maroon {
+  background-color: #800000 !important;
+  color: #FFFFFF !important;
+  border: none !important;
+}
+.btn-primary-deep-maroon:hover {
+  background-color: #660000 !important; /* slightly darker on hover */
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   9. CARDS & CONTAINERS
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* FLOATING GALLERY CARD - Primary card component */
+.card-floating {
+  background: white;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  box-shadow: 
+    0 20px 60px rgba(93, 16, 29, 0.15),
+    0 0 0 1px rgba(212, 216, 224, 0.3);
+  transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.card-floating:hover {
+  transform: translateY(-12px);
+  box-shadow: 
+    0 40px 80px rgba(93, 16, 29, 0.2),
+    0 0 0 1px rgba(212, 216, 224, 0.5);
+}
+
+/* CHROME BORDERED CONTAINER - Liquid chrome frame */
+.container-chrome-border {
+  border: 2px solid;
+  border-image: linear-gradient(90deg, #E8EAEF 0%, #F5F7FA 50%, #D4D8E0 100%) 1;
+  box-shadow: 
+    inset 0 1px 0 rgba(255, 255, 255, 0.8),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.1),
+    0 0 0 0.5px rgba(212, 216, 224, 0.4);
+  border-radius: inherit; /* ensure border follows parent's rounding (fix square artifacts) */
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   10. LAYOUT UTILITIES
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* EDITORIAL GRID - Flexible, asymmetrical layout */
+.layout-editorial-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  padding: 2rem 0;
+}
+
+/* FLOATING CONTAINER - Gallery-like floating effect */
+.layout-floating-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 2rem;
+  perspective: 1000px;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   11. ACCESSIBILITY & RESPONSIVE
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* Focus states for keyboard navigation */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: none;
+  /* Use a soft box-shadow ring that follows element border-radius (works for rounded/pill elements) */
+  box-shadow: 0 0 0 3px rgba(93, 16, 29, 0.12);
+  border-radius: inherit; /* ensures the focus ring conforms to pill shapes */
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   12. FOOTER ACCESSIBILITY UTILITIES
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* High-contrast deep maroon footer background and text for improved WCAG contrast */
+.footer-deep-maroon {
+  /* Use the deep velvet maroon from the theme so footer color matches the rest of the site */
+  background-color: var(--color-maroon-900); /* deep velvet maroon */
+  color: var(--color-beige-warm); /* warm beige for improved contrast */
+  font-family: var(--font-footer);
+}
+
+/* Footer headings - ensure they use warm beige and are fully visible */
+.footer-deep-maroon .footer-heading,
+.footer-deep-maroon h4 {
+  color: var(--color-beige-warm);
+}
+
+/* Footer muted text - slightly translucent warm beige */
+.footer-deep-maroon .muted {
+  color: rgba(245,245,220,0.9); /* warm beige translucent */
+}
+
+/* Footer links inherit warm beige and get underlined on hover */
+.footer-deep-maroon a,
+.footer-light-beige a {
+  color: var(--color-beige-warm);
+  text-decoration: none;
+  /* Force the system font stack — use !important to prevent utility classes (e.g., font-sans / font-light) from overriding this fix */
+  font-family: var(--font-system-stack) !important;
+  font-weight: 500 !important;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.footer-deep-maroon a:hover,
+.footer-deep-maroon a:focus,
+.footer-light-beige a:hover,
+.footer-light-beige a:focus {
+  text-decoration: underline;
+}
+
+/* Footer logo should inherit warm beige, no filters or opacity that can hide it */
+.footer-deep-maroon .footer-logo {
+  color: var(--color-beige-warm);
+  opacity: 1 !important;
+  filter: none !important;
+  transform: none;
+}
+
+/* Footer link utility: high-contrast, Turkish-friendly, accessible */
+.footer-deep-maroon .footer-link {
+  color: var(--color-beige-warm);
+  opacity: 1 !important; /* override any utility opacity (e.g., opacity-80) */
+  transition: color 180ms ease, opacity 180ms ease, text-decoration 180ms ease;
+  text-decoration: none;
+  /* Force a robust system font stack to ensure Turkish glyphs render correctly across OSes without loading new font files */
+  font-family: var(--font-system-stack) !important;
+  /* Ensure links are not rendered too thin (Tailwind 'font-light' may be applied in markup) */
+  font-weight: 500 !important; /* medium weight for reliable glyph rendering */
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+.footer-deep-maroon .footer-link:hover,
+.footer-deep-maroon .footer-link:focus {
+  opacity: 1;
+  text-decoration: underline;
+  outline: none;
+}
+
+/* Ensure footer sub-links (<ul>, <li>, <a>) in both dark and light footers use the same safe font stack for Turkish glyph support */
+.footer-deep-maroon ul,
+.footer-deep-maroon li,
+.footer-deep-maroon .footer-link,
+.footer-light-beige ul,
+.footer-light-beige li,
+.footer-light-beige .footer-link {
+  font-family: var(--font-system-stack);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Footer link focus ring for keyboard users */
+.footer-deep-maroon .footer-link:focus-visible,
+.footer-light-beige .footer-link:focus-visible {
+  box-shadow: 0 0 0 3px rgba(245,245,220,0.12);
+  border-radius: 4px;
+}
+
+/* Footer paragraph/readability */
+.footer-paragraph {
+  font-family: var(--font-footer);
+  color: inherit;
+  opacity: 0.98;
+  line-height: 1.6;
+}
+
+/* Inputs & CTA inside dark footer (maroon background) */
+.footer-deep-maroon .footer-input {
+  background: var(--color-beige-warm);
+  /* Use theme maroon for text so shades are consistent */
+  color: var(--color-maroon-900);
+  border: none;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-family: var(--font-footer);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+.footer-deep-maroon .footer-input::placeholder {
+  color: var(--color-maroon-900);
+  opacity: 0.6;
+}
+
+.footer-deep-maroon .footer-cta {
+  background: var(--color-beige-warm);
+  color: var(--color-maroon-900);
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  font-family: var(--font-footer);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(128, 0, 0, 0.08);
+  transition: transform 180ms ease, box-shadow 180ms ease;
+}
+.footer-deep-maroon .footer-cta:hover,
+.footer-deep-maroon .footer-cta:focus {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 36px rgba(128, 0, 0, 0.12);
+}
+
+/* Make sure SVGs and icons inside footer inherit the text color */
+.footer-deep-maroon svg,
+.footer-deep-maroon svg * {
+  color: var(--color-beige-warm) !important;
+  stroke: currentColor !important;
+  fill: currentColor !important;
+}
+
+/* Light footer form styles */
+.footer-light-beige .footer-input {
+  /* Align light-footer input background with theme maroon (darker, less saturated) */
+  background: var(--color-maroon-900);
+  color: var(--color-beige-warm);
+  border: none;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  font-family: var(--font-footer);
+}
+.footer-light-beige .footer-input::placeholder {
+  color: var(--color-beige-warm);
+  opacity: 0.6;
+}
+.footer-light-beige .footer-cta {
+  background: var(--color-maroon-900);
+  color: var(--color-beige-warm);
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.5rem;
+  font-family: var(--font-footer);
+  border: none;
+}
+.footer-light-beige svg,
+.footer-light-beige svg * {
+  color: var(--color-maroon-900) !important;
+  stroke: currentColor !important;
+  fill: currentColor !important;
+}
+
+/* Small accessibility polish */
+.footer-deep-maroon .footer-link,
+.footer-light-beige .footer-link {
+  outline: none;
+}
+.footer-deep-maroon .footer-link:focus-visible,
+.footer-light-beige .footer-link:focus-visible {
+  box-shadow: 0 0 0 3px rgba(245,245,220,0.12);
+  border-radius: 4px;
+}
+
+/* Enforce system font stack + medium weight for all footer text components to guarantee correct Turkish glyph rendering */
+.footer-deep-maroon .footer-paragraph,
+.footer-light-beige .footer-paragraph,
+.footer-deep-maroon .footer-input,
+.footer-light-beige .footer-input,
+.footer-deep-maroon .footer-cta,
+.footer-light-beige .footer-cta,
+.footer-deep-maroon .footer-heading,
+.footer-light-beige .footer-heading,
+.footer-deep-maroon .footer-logo,
+.footer-light-beige .footer-logo {
+  font-family: var(--font-system-stack) !important;
+  font-weight: 500 !important;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   USAGE EXAMPLES
+   ═══════════════════════════════════════════════════════════════════════════
+
+   HERO SECTION:
+   ────────────
+   <div class="texture-matte-paper">
+     <div class="card-floating">
+       <img class="interaction-image-zoom" />
+       <button class="btn-primary">Keşfet</button>
+     </div>
+   </div>
+
+   PRODUCT CARD:
+   ────────────
+   <div class="card-floating">
+     <div class="rounded-gallery-top bg-beige-100">
+       <img class="interaction-image-zoom" />
+       <button class="btn-icon">❤️</button>
+     </div>
+     <div class="p-8">
+       <h3 class="font-serif">Product Title</h3>
+       <p class="label-uppercase">Category</p>
+       <button class="btn-primary">Sepete Ekle</button>
+     </div>
+   </div>
+
+   CHROME BUTTON:
+   ──────────────
+   <button class="btn-secondary interaction-hydraulic">
+     Explore Collection
+   </button>
+
+   ═══════════════════════════════════════════════════════════════════════════
+ */

@@ -1,0 +1,461 @@
+/**
+ * ═══════════════════════════════════════════════════════════════════════════
+ * CROWN UI REFINEMENTS
+ * Pill-Shape Consistency, Shadow Enhancements, Hover State Fixes
+ * ═══════════════════════════════════════════════════════════════════════════
+ */
+
+/* ─────────────────────────────────────────────────────────────────────────
+   1. PILL-SHAPE UTILITY - Signature Rounded Corners
+   ───────────────────────────────────────────────────────────────────────── */
+
+.pill-shape {
+  border-radius: 9999px;
+  overflow: hidden; /* clip any pseudo-elements or backgrounds to the pill */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.rounded-gallery {
+  border-radius: 1.5rem; /* rounded-3xl */
+}
+
+.rounded-gallery-top {
+  border-top-left-radius: 1.5rem;
+  border-top-right-radius: 1.5rem;
+}
+
+/* Ensure gloss pseudo-elements inherit rounding so they don't create square corners */
+.effect-gloss-surface::before {
+  border-radius: inherit;
+  /* keep existing rules (positioning, gradient), but guarantee clipping and smooth rendering */
+  transform: translateZ(0);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   2. ENHANCED SHADOW SYSTEM - Floating Gallery Effects
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* Floating Gallery Shadow - Soft, luxurious elevation */
+.shadow-floating {
+  box-shadow: 
+    0 20px 60px rgba(93, 16, 29, 0.15),
+    0 0 0 1px rgba(212, 216, 224, 0.3);
+  transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.shadow-floating:hover,
+.shadow-floating-lg {
+  box-shadow: 
+    0 40px 80px rgba(93, 16, 29, 0.2),
+    0 0 0 1px rgba(212, 216, 224, 0.5);
+}
+
+/* Chrome Border Accent */
+.border-chrome {
+  border: 2px solid #D4D8E0;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   3. FLOATING CARD COMPONENT - Core Design Element
+   ───────────────────────────────────────────────────────────────────────── */
+
+.floating-card {
+  background: white;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  box-shadow: 
+    0 20px 60px rgba(93, 16, 29, 0.15),
+    0 0 0 1px rgba(212, 216, 224, 0.3);
+  transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.floating-card:hover {
+  transform: translateY(-12px);
+  box-shadow: 
+    0 40px 80px rgba(93, 16, 29, 0.2),
+    0 0 0 1px rgba(212, 216, 224, 0.5);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   4. GRADIENT UTILITIES
+   ───────────────────────────────────────────────────────────────────────── */
+
+.bg-gradient-velvet-maroon {
+  background: linear-gradient(135deg, #5D101D 0%, #74382e 100%);
+}
+
+.bg-gradient-liquid-chrome {
+  background: linear-gradient(90deg, #E8EAEF 0%, #F5F7FA 50%, #D4D8E0 100%);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   5. MATTE PAPER TEXTURE - Premium Canvas Feel
+   ───────────────────────────────────────────────────────────────────────── */
+
+.matte-paper {
+  background-color: #FDFBF7;
+  position: relative;
+}
+
+.matte-paper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.02) 2px,
+      rgba(0, 0, 0, 0.02) 4px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 0, 0, 0.02) 2px,
+      rgba(0, 0, 0, 0.02) 4px
+    );
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   6. HYDRAULIC HOVER INTERACTIONS - Smooth, Magnetic Feel
+   ───────────────────────────────────────────────────────────────────────── */
+
+.hydraulic-hover {
+  transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.hydraulic-hover:hover {
+  transform: translateY(-8px);
+}
+
+.magnetic-scale {
+  transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.magnetic-scale:hover {
+  transform: scale(1.05);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   7. ICON BUTTON PILL STYLE - Consistent Interaction Elements
+   ───────────────────────────────────────────────────────────────────────── */
+
+.icon-pill-btn {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  border: none;
+  cursor: pointer;
+  background: #FDFBF7;
+  color: #5D101D;
+}
+
+.icon-pill-btn:hover {
+  background: #F0E9DF;
+  transform: scale(1.1);
+  box-shadow: 0 8px 24px rgba(93, 16, 29, 0.15);
+}
+
+.icon-pill-btn:active {
+  transform: scale(0.95);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   8. COLLECTION CARD FIX - Readable Hover States
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* CRITICAL BUG FIX: Collection cards now have high-contrast overlays */
+.collection-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  height: 400px;
+  box-shadow: 
+    0 20px 60px rgba(93, 16, 29, 0.15),
+    0 0 0 1px rgba(212, 216, 224, 0.3);
+  transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.collection-card:hover {
+  box-shadow: 
+    0 40px 80px rgba(93, 16, 29, 0.2),
+    0 0 0 1px rgba(212, 216, 224, 0.5);
+}
+
+.collection-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1s ease-out, filter 0.8s ease-out;
+  filter: brightness(0.9);
+}
+
+.collection-card:hover img {
+  transform: scale(1.1);
+  filter: brightness(1);
+}
+
+/* Overlay gradient - ensures text remains readable */
+.collection-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(93, 16, 29, 0.4) 0%,
+    rgba(93, 16, 29, 0.1) 50%,
+    transparent 100%
+  );
+  transition: all 0.5s ease-out;
+}
+
+.collection-card:hover .collection-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(93, 16, 29, 0.5) 0%,
+    rgba(93, 16, 29, 0.2) 50%,
+    transparent 100%
+  );
+}
+
+/* Collection button - High contrast, pill-shaped */
+.collection-btn {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  padding: 1rem 2rem;
+  background: linear-gradient(135deg, #5D101D 0%, #74382e 100%);
+  color: #FDFBF7;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 2px solid rgba(253, 251, 247, 0.3);
+  border-radius: 9999px;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(93, 16, 29, 0.2);
+  transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+  white-space: nowrap;
+}
+
+.collection-card:hover .collection-btn {
+  transform: translateX(-50%) scale(1.05);
+  box-shadow: 0 12px 36px rgba(93, 16, 29, 0.3);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   9. BRAND CARD ENHANCEMENTS - Pill Shapes & Rounded Corners
+   ───────────────────────────────────────────────────────────────────────── */
+
+.brand-card {
+  border-radius: 1.5rem;
+  background: #FDFBF7;
+  padding: 1.5rem;
+  box-shadow: 
+    0 20px 60px rgba(93, 16, 29, 0.15),
+    0 0 0 1px rgba(212, 216, 224, 0.3);
+  transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.brand-card:hover {
+  transform: translateY(-12px);
+  box-shadow: 
+    0 40px 80px rgba(93, 16, 29, 0.2),
+    0 0 0 1px rgba(212, 216, 224, 0.5);
+}
+
+.brand-image {
+  border-radius: 1rem;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.brand-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s ease-out, filter 0.7s ease-out;
+  filter: grayscale(1);
+}
+
+.brand-card:hover .brand-image img {
+  transform: scale(1.1);
+  filter: grayscale(0);
+}
+
+/* Overlay button - pill-shaped */
+.brand-overlay-btn {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(93, 16, 29, 0.3);
+  opacity: 0;
+  transition: opacity 0.3s ease-out;
+}
+
+.brand-image:hover .brand-overlay-btn {
+  opacity: 1;
+}
+
+.brand-view-btn {
+  background: #FDFBF7;
+  color: #5D101D;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(93, 16, 29, 0.2);
+  transform: translateY(1rem);
+  transition: transform 0.3s ease-out;
+}
+
+.brand-card:hover .brand-view-btn {
+  transform: translateY(0);
+}
+
+.brand-name {
+  text-align: center;
+  font-family: 'Playfair Display', serif;
+  font-weight: bold;
+  font-size: 1.25rem;
+  color: #5D101D;
+  border-top: 2px solid #D4D8E0;
+  padding-top: 1rem;
+  letter-spacing: 0.1em;
+  transition: color 0.5s ease-out;
+}
+
+.brand-card:hover .brand-name {
+  color: #74382e;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   10. HEADER UNIFICATION - Backdrop Extension
+   ───────────────────────────────────────────────────────────────────────── */
+
+header {
+  background: rgba(253, 251, 247, 0.95);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 8px 32px rgba(93, 16, 29, 0.1);
+  border-bottom: 2px solid #D4D8E0;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+header nav {
+  border-top: 1px solid rgba(240, 233, 223, 0.5);
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+/* Mega menu styling */
+.mega-menu {
+  background: rgba(253, 251, 247, 0.98);
+  backdrop-filter: blur(10px);
+  border-top: 2px solid #D4D8E0;
+  box-shadow: 
+    0 20px 60px rgba(93, 16, 29, 0.15),
+    0 0 0 1px rgba(212, 216, 224, 0.3);
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   11. RESPONSIVE GRID FOR PICKED FOR YOU
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* 4-item grid layout */
+@media (max-width: 640px) {
+  .picked-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+  .picked-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1025px) {
+  .picked-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   12. ACCESSIBILITY & FOCUS STATES
+   ───────────────────────────────────────────────────────────────────────── */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 2px solid #5D101D;
+  outline-offset: 2px;
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   IMPLEMENTATION NOTES
+   ═══════════════════════════════════════════════════════════════════════════
+
+   PILL-SHAPE CONSISTENCY CHECKLIST:
+   ✓ Icon buttons (profile, wishlist, cart) - Use .icon-pill-btn or pill-shape
+   ✓ Collection cards - Use .collection-btn with pill-shape
+   ✓ Brand cards - Use .brand-view-btn with pill-shape
+   ✓ All button elements - Apply pill-shape class
+   ✓ Featured image captions in mega menu - Use pill-shape
+
+   HOVER STATE FIXES:
+   ✓ Collection cards now have gradient overlays (no white-on-white)
+   ✓ Button text remains maroon/beige for high contrast
+   ✓ All overlays use rgba(93, 16, 29, x) for maroon tint
+   ✓ Text color never becomes unreadable
+
+   SHADOW ENHANCEMENTS:
+   ✓ All cards use .shadow-floating or .floating-card
+   ✓ Hover state uses .shadow-floating-lg
+   ✓ Soft, maroon-tinted shadows (not black)
+   ✓ Chrome accent 1px border for elegance
+
+   HEADER BACKDROP EXTENSION:
+   ✓ Header and nav share unified backdrop-blur-md
+   ✓ Border-bottom is 2px chrome border
+   ✓ Navigation sits at bottom of header with border-top
+   ✓ Feels like one architectural element
+
+   ═══════════════════════════════════════════════════════════════════════════
+ */

@@ -77,13 +77,16 @@ const Hero: React.FC = () => {
                    {MAIN_FEATURE.title}
                </h2>
                
-               {/* Pill-shaped CTA with liquid chrome border */}
+               {/* Pill-shaped CTA with smooth hover animation */}
                <Link 
                   to={MAIN_FEATURE.link}
-                  className="inline-flex items-center gap-4 bg-beige-50 text-maroon-900 px-10 py-4 pill-shape rounded-full overflow-hidden relative font-serif text-sm font-semibold uppercase tracking-widest hover:text-white transition-all duration-700 hydraulic-hover group/btn shadow-floating hover:shadow-floating-lg container-chrome-border effect-gloss-surface"
+                  className="inline-flex items-center gap-4 bg-beige-50 text-maroon-900 px-10 py-4 !rounded-full overflow-hidden relative font-serif text-sm font-semibold uppercase tracking-widest hover:text-maroon-900 hover:bg-gray-100 transition-all duration-500 ease-out group/btn shadow-floating hover:shadow-floating-lg hover:scale-105 effect-gloss-surface"
+                  style={{
+                    boxShadow: '0 20px 60px rgba(93, 16, 29, 0.15), 0 0 0 1px rgba(212, 216, 224, 0.3)'
+                  }}
                >
-                   <span className="transition-transform duration-700 group-hover/btn:tracking-wider">Keşfet</span>
-                   <ArrowRight size={18} className="transition-transform duration-700 group-hover/btn:translate-x-2" />
+                   <span className="transition-all duration-700 ease-out group-hover/btn:tracking-[0.35em]">Keşfet</span>
+                   <ArrowRight size={18} className="transition-transform duration-500 ease-out group-hover/btn:translate-x-2" />
                </Link>
              </div>
          </div>
